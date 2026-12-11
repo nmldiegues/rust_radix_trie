@@ -48,7 +48,9 @@ where
 {
     /// Mutable reference to the node's value.
     pub fn value_mut(&mut self) -> Option<&mut V> {
-        self.node.get_mut(&self.prefix).and_then(TrieNode::value_mut)
+        self.node
+            .get_mut(&self.prefix)
+            .and_then(TrieNode::value_mut)
     }
 
     /// Look up the value for the given key, which should be an extension of this subtrie's key.
