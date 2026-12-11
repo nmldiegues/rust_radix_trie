@@ -1001,5 +1001,8 @@ fn ref_triekey_forwards_encode() {
     let mut mut_key = CustomNibbleKey(vec![1, 2, 3]);
     let mut mut_trie = Trie::new();
     mut_trie.insert(&mut mut_key, 99);
-    assert_eq!(mut_trie.get(&&mut CustomNibbleKey(vec![1, 2, 3])), Some(&99));
+    assert_eq!(
+        mut_trie.get(&&mut CustomNibbleKey(vec![1, 2, 3])),
+        Some(&99)
+    );
 }
